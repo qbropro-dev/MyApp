@@ -29,7 +29,17 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
+    signingConfigs {
+        create("release") {
+            val path = secret("KEYSTORE_PATH")
+            if (path.isNotEmpty()) {
+                storeFile = file(path)
+                storePassword = secret("KEYSTORE_PASSWORD")
+                keyAlias = secret("KEY_ALIAS")
+                keyPassword = secret("KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -43,7 +53,7 @@ android {
                 "proguard-rules.pro"
             )
             // Уақытша: 5-тапсырмада өз кілтімізге ауыстырамыз
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

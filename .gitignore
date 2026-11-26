@@ -19,3 +19,6 @@ local.properties
 *.keystore
 google-services.json
 play-service-account.json
+
+*.jks
+*.keystore
