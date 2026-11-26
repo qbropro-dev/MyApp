@@ -1,15 +1,24 @@
+import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
 }
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) load(f.inputStream())
+}
 
+fun secret(name: String): String =
+    System.getenv(name) ?: localProps.getProperty(name) ?: ""
 android {
     namespace = "kz.example.myapp"
     compileSdk {
         version = release(37)
-        buildFeatures {
-            buildConfig = true
-        }
     }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
 
     defaultConfig {
         applicationId = "kz.example.myapp"
@@ -22,10 +31,33 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
         release {
-            optimization {
-                enable = false
-            }
+            isMinifyEnabled = false
+            isShrinkResources = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            // Уақытша: 5-тапсырмада өз кілтімізге ауыстырамыз
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    flavorDimensions += "env"
+    productFlavors {
+        create("staging") {
+            dimension = "env"
+            applicationIdSuffix = ".staging"
+            versionNameSuffix = "-staging"
+            buildConfigField("String", "API_URL", "\"${secret("API_URL_STAGING")}\"")
+        }
+        create("prod") {
+            dimension = "env"
+            buildConfigField("String", "API_URL", "\"${secret("API_URL_PROD")}\"")
         }
     }
     compileOptions {
