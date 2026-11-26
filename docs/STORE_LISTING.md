@@ -21,3 +21,4 @@ MyApp — учебное мобильное приложение, на кото�
 **Feature graphic:** 1024×500
 **Скриншоты:** 4 шт. (папка docs/screenshots)
 **Политика конфиденциальности:** (ссылка, см. ниже)
+https://qbropro-dev.github.io/MyApp/privacy-policy
