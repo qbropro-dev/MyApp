@@ -26,8 +26,8 @@ android {
         applicationId = "kz.example.myapp"
         minSdk = 24
         targetSdk = 37
-        versionCode = 10100
-        versionName = "1.1.0"
+        versionCode = 10200
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
