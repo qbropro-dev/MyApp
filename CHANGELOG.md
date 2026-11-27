@@ -27,5 +27,5 @@
 - Первая рабочая версия приложения.
 
 [Unreleased]: https://github.com/qbropro-dev/MyApp/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/qbropro-dev/MyApp/compare/v0.1.0...v1.0.0
+[[1.0.1]]: https://github.com/qbropro-dev/MyApp/compare/v0.1.0...v1.0.0
 [2026-11-26]: https://github.com/qbropro-dev/MyApp/releases/tag/v0.1.0
