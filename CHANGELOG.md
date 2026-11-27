@@ -5,6 +5,13 @@
 версионирование соответствует [SemVer](https://semver.org/lang/ru/).
 
 ## [Unreleased]
+## [1.1.0] - 2026-11-27
+
+### Added
+- Копирование строки версии в буфер обмена по нажатию.
+
+### Fixed
+- Строка версии теперь формируется через string resource (предупреждение Lint).
 
 ## [1.0.0] - 2026-11-26
 
@@ -29,3 +36,4 @@
 [Unreleased]: https://github.com/qbropro-dev/MyApp/compare/v1.0.0...HEAD
 [[1.0.1]]: https://github.com/qbropro-dev/MyApp/compare/v0.1.0...v1.0.0
 [2026-11-26]: https://github.com/qbropro-dev/MyApp/releases/tag/v0.1.0
+[1.1.0]: https://github.com/qbropro-dev/MyApp/compare/v1.0.1...v1.1.0
