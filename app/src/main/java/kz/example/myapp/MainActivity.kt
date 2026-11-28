@@ -9,8 +9,6 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val broken = BuildConfig.API_URL.substring(100)  // БАГ
-        android.util.Log.d("MyApp", "api tail: $broken")
         setContentView(R.layout.activity_main)
         com.google.firebase.analytics.FirebaseAnalytics.getInstance(this)
             .logEvent("main_screen_opened", null)
